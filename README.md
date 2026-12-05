@@ -151,28 +151,3 @@ The recovery function chooses its DLQ and replay target per run from the start e
 ```bash
 npm run destroy
 ```
-
-## Slides
-
-28-minute AWS Community deck (no company branding): open [slides/index.html](slides/index.html). Rebuild the deck with `npm run slides:pptx`. For Google Slides, upload [slides/taming-dead-letter-queues.pptx](slides/taming-dead-letter-queues.pptx) to Drive and Open with Google Slides. Keys and fallbacks: [slides/README.md](slides/README.md).
-
-## Talk sequence
-
-```bash
-npm run reset
-npm run seed:sqs
-npm run status
-npm run recovery:start:sqs
-npm run status
-```
-
-Failure-mode beat:
-
-```bash
-npm run reset
-npm run seed:sqs
-npm run break-downstream
-npm run recovery:start:sqs
-npm run status
-npm run restore-downstream
-```
